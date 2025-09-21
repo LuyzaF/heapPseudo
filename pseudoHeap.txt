@@ -1,0 +1,64 @@
+// procedimento para arrumar a arvore (heapify)
+PROCEDIMENTO heapify(array, tamanho, indice_raiz)
+  // assume que o pai e o maior elemento
+  maior_elemento = indice_raiz
+  // calcula o indice do filho esquerdo
+  filho_esquerdo = 2 * indice_raiz + 1
+  // calcula o indice do filho direito
+  filho_direito = 2 * indice_raiz + 2
+
+  // verifica se o filho esquerdo e maior que o pai
+  SE filho_esquerdo < tamanho E array[filho_esquerdo] > array[maior_elemento] ENTÃO
+    // o filho esquerdo passa a ser o maior
+    maior_elemento = filho_esquerdo
+  FIM SE
+
+  // verifica se o filho direito e maior que o pai
+  SE filho_direito < tamanho E array[filho_direito] > array[maior_elemento] ENTÃO
+    // o filho direito passa a ser o maior
+    maior_elemento = filho_direito
+  FIM SE
+
+  // se o maior elemento nao e o pai, entao faz a troca
+  SE maior_elemento != indice_raiz ENTÃO
+    // troca o pai com o maior filho
+    TROCAR array[indice_raiz] COM array[maior_elemento]
+    // chama a si mesmo para continuar arrumando a arvore
+    heapify(array, tamanho, maior_elemento)
+  FIM SE
+FIM PROCEDIMENTO
+
+// procedimento principal de ordenacao (heapsort)
+PROCEDIMENTO heapsort(array, n)
+  // passo 1: construir o heap maximo
+  // percorre o array de tras para frente
+  PARA i DE (n / 2) - 1 ATÉ 0 FAZ
+    // arruma cada no para construir a arvore
+    heapify(array, n, i)
+  FIM PARA
+
+  // passo 2: extrair os elementos um por um e ordenar
+  PARA i DE n - 1 ATÉ 1 FAZ
+    // move o maior elemento (raiz) para o final
+    TROCAR array[0] COM array[i]
+    // arruma o heap restante
+    heapify(array, i, 0)
+  FIM PARA
+FIM PROCEDIMENTO
+
+// procedimento principal
+PROCEDIMENTO principal()
+  // declara e inicializa o array
+  array = {20, 18, 5, 15, 3, 2}
+  // declara o tamanho do array
+  n = 6
+
+  // chama a funcao de ordenacao
+  chamar heapsort(array, n)
+
+  // exibe o array ordenado
+  IMPRIMIR "Array ordenado: "
+  PARA i DE 0 ATÉ n - 1 FAZ
+    IMPRIMIR array[i]
+  FIM PARA
+FIM PROCEDIMENTO
